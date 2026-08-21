@@ -1,0 +1,6 @@
+{
+  "name": "PromptX AI",
+  "description": "Generate High Quality Prompts",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Roboto', 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Roboto', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #020307;
+    color: #ffffff;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Sleek Ultra-Thin Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020307;
+}
+::-webkit-scrollbar-thumb {
+  background: #f59e0b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #fbbf24;
+}
+
+/* Landing Page Circuit Background - DARK VOID VIGNETTE FOR SUPREME TEXT READABILITY */
+.bg-circuit-landing {
+  background-image: linear-gradient(180deg, rgba(2, 3, 7, 0.65) 0%, rgba(2, 3, 7, 0.75) 50%, rgba(2, 3, 7, 0.88) 100%),
+                    url('/src/assets/images/promptx_circuit_bg_1787058419224.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Mesh Radial Background with Dark Circuit Overlay */
+.bg-mesh-gold {
+  background: 
+    radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.10) 0%, transparent 55%),
+    radial-gradient(circle at 50% 35%, rgba(6, 182, 212, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(2, 3, 7, 0.70) 0%, rgba(2, 3, 7, 0.88) 100%),
+    url('/src/assets/images/promptx_circuit_bg_1787058419224.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Digital Grid Lines with Crisp Contrast */
+.cyber-grid-gold {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Premium Metallic & Gold Gradient Text */
+.text-gradient-gold {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FCD34D 50%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(180deg, #FFFFFF 0%, #7DD3FC 50%, #0284C7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+/* SINGING TEXT GLOW EFFECT */
+.text-singing-glow {
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.8), 0 0 24px rgba(252, 211, 77, 0.5), 0 0 36px rgba(245, 158, 11, 0.3);
+  animation: singingPulse 2s infinite ease-in-out alternate;
+}
+
+@keyframes singingPulse {
+  0% {
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.7));
+  }
+  100% {
+    filter: drop-shadow(0 0 22px rgba(252, 211, 77, 0.95));
+  }
+}
+
+/* ZERO BORDERS - SHADOW BLENDED SURFACES WITH HIGH VISIBILITY */
+.glass-gold-card {
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: none !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 0, 0, 0.8);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-gold-card:hover {
+  box-shadow: 0 35px 70px -12px rgba(0, 0, 0, 0.98), 0 0 40px rgba(245, 158, 11, 0.25);
+}
+
+.glass-cyan-card {
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: none !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.95);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-cyan-card:hover {
+  box-shadow: 0 35px 70px -12px rgba(0, 0, 0, 0.98), 0 0 40px rgba(34, 211, 238, 0.25);
+}
+
+.aether-card {
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: none !important;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.9);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.aether-card:hover {
+  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.95), 0 0 30px rgba(245, 158, 11, 0.2);
+}
+
+.emblem-gold-halo {
+  box-shadow: 0 0 60px 15px rgba(245, 158, 11, 0.4), 0 0 110px 30px rgba(217, 119, 6, 0.25);
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 16px rgba(34, 211, 238, 0.6);
+}
+
+.hide-system-cursor * {
+  cursor: none !important;
+}
