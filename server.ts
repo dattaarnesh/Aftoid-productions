@@ -23,6 +23,7 @@ app.post('/api/v1/synthesize', async (req, res) => {
   try {
     const {
       intent,
+      domain = 'website',
       targetFramework = 'bolt',
       aesthetic = 'space_void',
       motionLevel = 'kinetic',
@@ -31,18 +32,19 @@ app.post('/api/v1/synthesize', async (req, res) => {
     } = req.body;
 
     if (ai) {
-      const systemInstruction = `You are AetherForge AI, the master meta-prompt compiler for elite frontend injection.
-Your job is to generate a pristine, multi-layered XML-formatted meta-prompt for generating frontend applications on target platform: ${targetFramework}.
-The user wants to build: "${intent}".
-Include structured tags:
-<identity>
-<styling_language>
-<kinetic_engine>
-<audio_protocols>
-<spatial_math>
-<implementation_rules>
+      const systemInstruction = `You are PromptX AI, the master multi-domain prompt compiler.
+Domain Target: ${domain.toUpperCase()}
+Target AI Platform/Model: ${targetFramework}
+User Idea/Concept: "${intent}"
 
-Ensure the prompt instructs the AI model to create an unhinged, high-tech, cinematic UI with dark space-void background (#020204), neon cyan (#00f0ff) and violet (#a855f7) accents, glassmorphic cards, Web Audio API acoustic feedback, and zero slop.`;
+Generate a pristine, production-grade, highly structured master prompt specially optimized for ${domain.toUpperCase()} on ${targetFramework}.
+If domain is website/app: Include identity, brand specs, UX geometry, kinetic motion physics, audio feedback rules, and 100% bug-free React+Tailwind code specs.
+If domain is image: Include /imagine prompt syntax with lighting, camera lens, octane render, 8k details, and negative prompt flags.
+If domain is video: Include scene action, camera movement, frame rate, cinematic lighting, duration, and audio direction.
+If domain is advertisement: Include headlines, UVP, AIDA copywriting structure, primary body copy, video script, and high-CTR CTA.
+If domain is content/article: Include SEO keywords, H1-H3 outline, authoritative tone, and bullet point summaries.
+If domain is code/script: Include function signature, input/output spec, language/framework, error handling, and unit test requirements.
+If domain is pitch: Include market size, UVP, competitive moat, financial projections, and 10-slide deck outline.`;
 
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
@@ -52,39 +54,30 @@ Ensure the prompt instructs the AI model to create an unhinged, high-tech, cinem
       const text = response.text || '';
       return res.json({
         status: 'success',
-        node: 'aether_gemini_2.5_flash',
+        node: 'promptx_gemini_2.5_flash',
+        domain,
         targetFramework,
         metaPrompt: text,
         tokens: Math.round(text.length / 4),
       });
     }
 
-    // Deterministic fallback if GEMINI_API_KEY not configured
-    const fallbackPrompt = `<identity>
-# Role: Elite Frontend Architect (${targetFramework.toUpperCase()})
-User Intent: "${intent || 'Build a futuristic web application'}"
-</identity>
+    // Deterministic fallback
+    const fallbackPrompt = `<promptx_master_spec domain="${domain}">
+# Role: Lead Prompt Architect for ${domain.toUpperCase()} (${targetFramework})
+Concept Intent: "${intent || 'High performance prompt directive'}"
 
-<styling_language>
-- Master background: #020204 (Space Void Black)
-- Neon Cyan (#00f0ff) & Ultraviolet (#a855f7) glassmorphic panels
-- High contrast, crisp typography using Chakra Petch & JetBrains Mono
-</styling_language>
-
-<kinetic_engine>
-- Motion Level: ${motionLevel.toUpperCase()}
-- Interactive HTML5 Canvas background with 150 repulsive geometric particles
-- Magnetic spring buttons (45px cursor threshold)
-</kinetic_engine>
-
-<audio_protocols>
-- Spatial Audio Level: ${audioLevel.toUpperCase()}
-- Web Audio API controller: hover clicks, 70Hz card hums, and command sweeps
-</audio_protocols>`;
+## Execution Parameters
+- Target Builder/Tool: ${targetFramework}
+- Aesthetic Preset: ${aesthetic}
+- Motion / Detail Intensity: ${motionLevel.toUpperCase()}
+- Web Audio SFX Integration: ${audioLevel.toUpperCase()}
+</promptx_master_spec>`;
 
     return res.json({
       status: 'success',
-      node: 'aether_deterministic_engine',
+      node: 'promptx_deterministic_engine',
+      domain,
       targetFramework,
       metaPrompt: fallbackPrompt,
       tokens: Math.round(fallbackPrompt.length / 4),
